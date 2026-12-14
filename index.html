@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Smart Travel Budget Calculator - Estimate your trip expenses for flights, hotels, food, and activities instantly.">
+    <title>Smart Travel Budget Calculator | Plan Your Trip Costs</title>
+    <style>
+        :root {
+            --primary: #0f62fe;
+            --primary-hover: #0043ce;
+            --bg: #f4f7fb;
+            --card: #ffffff;
+            --text: #161616;
+            --muted: #525252;
+            --border: #e0e0e0;
+        }
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+        .container { max-width: 600px; width: 100%; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+        h1 { font-size: 1.6rem; margin-top: 0; color: var(--primary); text-align: center; }
+        p.subtitle { text-align: center; color: var(--muted); font-size: 0.95rem; margin-bottom: 24px; }
+        .ad-slot { background: #eef2f6; border: 1px dashed #b0bec5; color: #607d8b; text-align: center; padding: 15px; margin: 15px 0; border-radius: 8px; font-size: 0.85rem; }
+        .form-group { margin-bottom: 16px; }
+        label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; }
+        input, select { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; outline: none; transition: border 0.2s; }
+        input:focus, select:focus { border-color: var(--primary); }
+        .row { display: flex; gap: 12px; }
+        .row .form-group { flex: 1; }
+        button { width: 100%; padding: 14px; background: var(--primary); color: white; border: none; border-radius: 8px; font-size: 1.05rem; font-weight: bold; cursor: pointer; margin-top: 10px; transition: background 0.2s; }
+        button:hover { background: var(--primary-hover); }
+        .result-box { display: none; margin-top: 24px; padding: 20px; background: #edf5ff; border-radius: 12px; border-left: 5px solid var(--primary); }
+        .total-cost { font-size: 2rem; font-weight: 800; color: var(--primary); margin: 8px 0; }
+        .breakdown { list-style: none; padding: 0; margin: 15px 0 0 0; border-top: 1px solid #d0e2ff; padding-top: 12px; }
+        .breakdown li { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.95rem; }
+        footer { margin-top: 24px; font-size: 0.85rem; color: var(--muted); text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>✈️ Smart Travel Budget Calculator</h1>
+    <p class="subtitle">Plan your next vacation cost accurately in seconds.</p>
+
+    <!-- مساحة إعلانية علوية (ضع كود AdSense أو إعلاناتك هنا) -->
+    <div class="ad-slot">Advertisement Space (Top Banner)</div>
+
+    <div class="form-group">
+        <label for="destination">Destination Type</label>
+        <select id="destination">
+            <option value="50">Budget Destination (e.g., Southeast Asia, North Africa)</option>
+            <option value="120" selected>Moderate Destination (e.g., Southern Europe, Latin America)</option>
+            <option value="250">Luxury / Expensive (e.g., USA, UK, Switzerland, Japan)</option>
+        </select>
+    </div>
+
+    <div class="row">
+        <div class="form-group">
+            <label for="days">Duration (Days)</label>
+            <input type="number" id="days" value="7" min="1" max="365">
+        </div>
+        <div class="form-group">
+            <label for="travelers">Travelers</label>
+            <input type="number" id="travelers" value="2" min="1" max="50">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="flight">Estimated Flight Cost per Person ($)</label>
+        <input type="number" id="flight" value="400" min="0">
+    </div>
+
+    <div class="form-group">
+        <label for="style">Travel Style</label>
+        <select id="style">
+            <option value="0.7">Backpacker / Hostel (Save 30%)</option>
+            <option value="1" selected>Standard / 3-Star Hotel</option>
+            <option value="1.8">Luxury / 5-Star Resort</option>
+        </select>
+    </div>
+
+    <button onclick="calculateBudget()">Calculate Total Trip Cost</button>
+
+    <div class="result-box" id="resultBox">
+        <div>Estimated Total Trip Budget:</div>
+        <div class="total-cost" id="totalCost">$0</div>
+        <ul class="breakdown" id="breakdownList"></ul>
+    </div>
+
+    <!-- مساحة إعلانية سفلية -->
+    <div class="ad-slot">Advertisement Space (Bottom Banner)</div>
+</div>
+
+<footer>
+    © 2026 Smart Travel Tools. Built for smart travelers worldwide.
+</footer>
+
+<script>
+    function calculateBudget() {
+        const baseDaily = parseFloat(document.getElementById('destination').value);
+        const days = parseInt(document.getElementById('days').value) || 1;
+        const travelers = parseInt(document.getElementById('travelers').value) || 1;
+        const flightPerPerson = parseFloat(document.getElementById('flight').value) || 0;
+        const styleMultiplier = parseFloat(document.getElementById('style').value);
+
+        const totalFlights = flightPerPerson * travelers;
+        const dailyTotal = baseDaily * styleMultiplier * days * travelers;
+        
+        const accommodation = dailyTotal * 0.45;
+        const food = dailyTotal * 0.30;
+        const activities = dailyTotal * 0.25;
+        const grandTotal = totalFlights + accommodation + food + activities;
+
+        document.getElementById('totalCost').innerText = '$' + grandTotal.toLocaleString('en-US', {maximumFractionDigits: 0});
+        
+        document.getElementById('breakdownList').innerHTML = `
+            <li><span>✈️ Flights (${travelers}x):</span> <strong>$${totalFlights.toLocaleString()}</strong></li>
+            <li><span>🏨 Accommodation:</span> <strong>$${Math.round(accommodation).toLocaleString()}</strong></li>
+            <li><span>🍽️ Food & Dining:</span> <strong>$${Math.round(food).toLocaleString()}</strong></li>
+            <li><span>🎟️ Activities & Transport:</span> <strong>$${Math.round(activities).toLocaleString()}</strong></li>
+        `;
+
+        document.getElementById('resultBox').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
