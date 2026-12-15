@@ -12,7 +12,7 @@
           var script = document.createElement("script");
           script.async = 1;
           script.setAttribute("data-cmp-ab","2");
-          script.src = 'https://emrldco.com/' + 'NjE3NTU0.js?t=617554';
+          script.src = 'https://emrldco.com' + 'NjE3NTU0.js?t=617554';
           document.head.appendChild(script);
       })();
     </script>
@@ -21,6 +21,8 @@
         :root {
             --primary: #0f62fe;
             --primary-hover: #0043ce;
+            --accent: #ff5b00;
+            --accent-hover: #e04e00;
             --bg: #f4f7fb;
             --card: #ffffff;
             --text: #161616;
@@ -32,7 +34,8 @@
         .container { max-width: 600px; width: 100%; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
         h1 { font-size: 1.6rem; margin-top: 0; color: var(--primary); text-align: center; }
         p.subtitle { text-align: center; color: var(--muted); font-size: 0.95rem; margin-bottom: 24px; }
-        .ad-slot { background: #eef2f6; border: 1px dashed #b0bec5; color: #607d8b; text-align: center; padding: 15px; margin: 15px 0; border-radius: 8px; font-size: 0.85rem; }
+        .promo-banner { background: linear-gradient(135deg, #fff5eb 0%, #ffe8d6 100%); border: 1px solid #ffccaa; color: #9c3d00; text-align: center; padding: 12px; margin: 15px 0; border-radius: 10px; font-size: 0.9rem; }
+        .promo-banner a { color: var(--accent); font-weight: bold; text-decoration: none; }
         .form-group { margin-bottom: 16px; }
         label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; }
         input, select { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; outline: none; transition: border 0.2s; }
@@ -43,8 +46,13 @@
         button:hover { background: var(--primary-hover); }
         .result-box { display: none; margin-top: 24px; padding: 20px; background: #edf5ff; border-radius: 12px; border-left: 5px solid var(--primary); }
         .total-cost { font-size: 2rem; font-weight: 800; color: var(--primary); margin: 8px 0; }
-        .breakdown { list-style: none; padding: 0; margin: 15px 0 0 0; border-top: 1px solid #d0e2ff; padding-top: 12px; }
+        .breakdown { list-style: none; padding: 0; margin: 15px 0; border-top: 1px solid #d0e2ff; padding-top: 12px; }
         .breakdown li { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.95rem; }
+        .cta-section { margin-top: 18px; padding-top: 15px; border-top: 1px dashed #b6d4fe; display: flex; flex-direction: column; gap: 10px; }
+        .cta-btn { display: block; text-align: center; padding: 13px; background: var(--accent); color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 0.98rem; transition: background 0.2s; }
+        .cta-btn:hover { background: var(--accent-hover); }
+        .cta-btn.secondary { background: #198038; }
+        .cta-btn.secondary:hover { background: #0e6027; }
         footer { margin-top: 24px; font-size: 0.85rem; color: var(--muted); text-align: center; }
     </style>
 </head>
@@ -54,7 +62,9 @@
     <h1>✈️ Smart Travel Budget Calculator</h1>
     <p class="subtitle">Plan your next vacation cost accurately in seconds.</p>
 
-    <div class="ad-slot">Advertisement Space (Top Banner)</div>
+    <div class="promo-banner">
+        🔥 Save up to 20% on tours, hotels & transfers! <a href="https://klook.tp.st/yQxUyJn5" target="_blank" rel="nofollow sponsored">Explore Deals →</a>
+    </div>
 
     <div class="form-group">
         <label for="destination">Destination Type</label>
@@ -96,9 +106,20 @@
         <div>Estimated Total Trip Budget:</div>
         <div class="total-cost" id="totalCost">$0</div>
         <ul class="breakdown" id="breakdownList"></ul>
+        
+        <div class="cta-section">
+            <a href="https://klook.tp.st/yQxUyJn5" target="_blank" rel="nofollow sponsored" class="cta-btn">
+                🎟️ Book Tours, Attractions & Transport Deals
+            </a>
+            <a href="https://klook.tp.st/yQxUyJn5" target="_blank" rel="nofollow sponsored" class="cta-btn secondary">
+                🏨 Compare Best Hotels & Stays for Your Budget
+            </a>
+        </div>
     </div>
 
-    <div class="ad-slot">Advertisement Space (Bottom Banner)</div>
+    <div class="promo-banner">
+        🌍 Ready to book your adventure? <a href="https://klook.tp.st/yQxUyJn5" target="_blank" rel="nofollow sponsored">Check Exclusive Travel Discounts</a>
+    </div>
 </div>
 
 <footer>
